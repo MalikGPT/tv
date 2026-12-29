@@ -1,0 +1,30 @@
+# Render Blueprint: one web service (API + dashboard) and one PostgreSQL database.
+# The backend serves the built dashboard, so the browser and API share one origin
+# (simpler cookies, no CORS, one URL to bookmark).
+databases:
+  - name: appletv-db
+    plan: free            # NOTE: Render free Postgres expires after ~30 days. Use a paid plan to keep data.
+    databaseName: appletv
+    user: appletv
+
+services:
+  - type: web
+    name: apple-tv-control-center
+    runtime: node
+    plan: free            # Free web services sleep when idle; first request after idle takes ~30-60 s.
+    buildCommand: cd dashboard && npm ci && npm run build && cd ../backend && npm ci && npm run build
+    startCommand: cd backend && npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: appletv-db
+          property: connectionString
+      - key: ENCRYPTION_KEY       # Encrypts your OpenRouter key. Do not change or lose it.
+        generateValue: true
+      - key: DASHBOARD_DIST
+        value: ../dashboard/dist
