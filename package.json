@@ -1,0 +1,9 @@
+{
+  "name": "apple-tv-experience",
+  "private": true,
+  "scripts": {
+    "build": "cd dashboard && npm ci && npm run build && cd ../backend && npm ci && npm run build",
+    "test": "cd backend && npm test",
+    "start": "cd backend && npm start"
+  }
+}

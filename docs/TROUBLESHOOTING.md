@@ -1,0 +1,12 @@
+# Troubleshooting
+- **Dashboard slow/unreachable the first time:** Render free tier is waking up; wait ~60 s.
+- **"Code is invalid or expired":** codes last 10 minutes and work once. Start pairing again on the TV.
+- **TV says "Access revoked":** the device was revoked/removed. Pair again.
+- **Assistant says no key/model:** add them in the dashboard; then Settings → Sync now on the TV.
+- **"OpenRouter rejected the API key":** replace the key. **"Model unavailable":** pick another model.
+- **After redeploying, OpenRouter key stopped working:** `ENCRYPTION_KEY` changed; re-enter the key.
+- **Speak button says voice input isn't available:** many Fire TVs have no speech-recognition service for third-party apps. Use the typing field. Replies can still be spoken.
+- **No/few voices listed:** open Fire TV Settings → Accessibility/Preferences → text-to-speech and install voices, then Sync now.
+- **Volume buttons don't change anything:** your TV/receiver may control volume (HDMI-CEC).
+- **Few apps on Home:** Fire OS limits which apps a third-party app can list; use Rescan apps.
+- **Build fails in Actions/Studio:** open an issue with the first error line; the Android code was written without a compiler available, so small fixes may be needed.

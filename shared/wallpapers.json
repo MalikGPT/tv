@@ -1,0 +1,9 @@
+[
+  {"id": "aerial-coast", "name": "Aerial Coast", "category": "Beaches"},
+  {"id": "alpine-dawn", "name": "Alpine Dawn", "category": "Mountains"},
+  {"id": "city-night", "name": "City Night", "category": "Cities"},
+  {"id": "forest-mist", "name": "Forest Mist", "category": "Nature"},
+  {"id": "aurora-gradient", "name": "Aurora Gradient", "category": "Abstract"},
+  {"id": "midnight", "name": "Midnight", "category": "Dark"},
+  {"id": "autumn-ridge", "name": "Autumn Ridge", "category": "Seasonal"}
+]
